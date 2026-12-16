@@ -1,0 +1,632 @@
+
+/* ================================================
+   EHAB ELBOB | PLAYSTATION NEON GAMING THEME
+   Shared stylesheet - payload logic and IDs preserved
+================================================ */
+
+:root {
+    --bg: #03040b;
+    --panel: rgba(10, 17, 37, .88);
+    --cyan: #00eaff;
+    --blue: #087bff;
+    --purple: #a855f7;
+    --pink: #ff38c7;
+    --green: #00f5a0;
+    --gold: #ffc857;
+    --red: #ff3864;
+    --white: #f5fbff;
+    --muted: #9fb3ca;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    background: var(--bg) !important;
+    background-image: none !important;
+    color: var(--white);
+    text-align: center;
+    overflow-x: hidden;
+    min-height: 100%;
+}
+
+/* ================================================
+   PLAYSTATION BACKGROUND
+================================================ */
+
+body {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    margin: 0;
+    padding: 22px 12px 36px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    color: var(--white);
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+
+    background-color: #03040b;
+    background-image: url("playstation-background.png");
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(2, 5, 17, .46),
+            rgba(2, 5, 17, .58)
+        ),
+        radial-gradient(
+            ellipse at center,
+            transparent 20%,
+            rgba(0, 0, 0, .38) 100%
+        );
+
+    opacity: 1;
+}
+
+body::after {
+    content: "△     ○     ×     □";
+    position: fixed;
+    right: 22px;
+    bottom: 12px;
+    z-index: 0;
+    pointer-events: none;
+    color: rgba(0, 234, 255, .12);
+    font-size: 25px;
+    letter-spacing: 13px;
+}
+
+/* ================================================
+   CONTENT LAYERS
+================================================ */
+
+#menu,
+#crypto,
+#progress,
+#tools,
+#lnx,
+#mods,
+.main-hero,
+.profile-brand,
+.hero-copy,
+.section-caption {
+    position: relative;
+    z-index: 1;
+}
+
+h1 {
+    position: relative;
+    z-index: 1;
+    margin: 14px 0;
+    color: var(--white);
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-shadow:
+        0 0 8px rgba(0, 234, 255, .45),
+        0 0 22px rgba(168, 85, 247, .35);
+}
+
+#msgs {
+    position: relative;
+    z-index: 1;
+    color: var(--cyan);
+    font-size: 30px;
+    font-weight: 700;
+    text-shadow:
+        0 0 8px rgba(0, 234, 255, .75),
+        0 0 24px rgba(0, 234, 255, .35);
+}
+
+#msgs.page-title {
+    font-size: 25px;
+}
+
+a {
+    text-decoration: none;
+}
+
+.btn,
+a {
+    position: relative;
+    z-index: 1;
+}
+
+hr {
+    position: relative;
+    z-index: 1;
+    width: min(92%, 900px);
+    margin: 18px auto;
+    border: 0;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--cyan),
+        var(--purple),
+        var(--pink),
+        transparent
+    );
+    box-shadow: 0 0 12px rgba(0, 234, 255, .45);
+}
+
+#progress,
+#menu {
+    display: block;
+}
+
+#crypto,
+#tools,
+#lnx,
+#mods {
+    display: none;
+}
+
+/* ================================================
+   PERSONAL PROFILE / HOMEPAGE
+================================================ */
+
+.main-hero {
+    width: min(100%, 920px);
+    margin: 0 auto 16px;
+    padding: 22px 18px 18px;
+    border: 1px solid rgba(0, 234, 255, .34);
+    border-radius: 22px;
+    background: linear-gradient(
+        145deg,
+        rgba(13, 23, 48, .88),
+        rgba(16, 8, 37, .82)
+    );
+    box-shadow:
+        0 0 24px rgba(0, 234, 255, .10),
+        inset 0 0 28px rgba(168, 85, 247, .08);
+}
+
+.profile-brand {
+    width: 164px;
+    height: 164px;
+    margin: 0 auto 14px;
+    padding: 5px;
+    border-radius: 50%;
+    background: linear-gradient(
+        135deg,
+        var(--cyan),
+        #367cff 48%,
+        var(--purple) 78%,
+        var(--pink)
+    );
+    box-shadow:
+        0 0 10px var(--cyan),
+        0 0 25px rgba(0, 234, 255, .65),
+        0 0 42px rgba(168, 85, 247, .38);
+    animation: neon-breathe 3.8s ease-in-out infinite;
+}
+
+.profile-brand img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 3px solid #080b19;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.hero-copy h1 {
+    margin: 8px 0 5px;
+    font-size: 27px;
+    letter-spacing: 2px;
+}
+
+.hero-copy p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+.hero-symbols {
+    margin-top: 13px;
+    color: var(--cyan);
+    font-size: 19px;
+    letter-spacing: 13px;
+    text-shadow: 0 0 10px var(--cyan);
+}
+
+.section-caption {
+    margin: 15px 0 10px;
+    color: #d9eaff;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-shadow: 0 0 12px rgba(0, 234, 255, .4);
+}
+
+/* ================================================
+   MAIN NEON BUTTONS
+================================================ */
+
+.btn {
+    display: inline-block;
+    width: 227px;
+    min-height: 48px;
+    margin: 8px 6px;
+    padding: 8px 12px;
+    border: 1px solid rgba(0, 234, 255, .85);
+    border-radius: 10px;
+    color: #f8fdff;
+    background: linear-gradient(
+        135deg,
+        rgba(10, 43, 73, .98),
+        rgba(24, 20, 65, .98)
+    );
+    text-align: center;
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: 650;
+    cursor: pointer;
+    box-shadow:
+        0 0 7px rgba(0, 234, 255, .24),
+        inset 0 0 12px rgba(0, 234, 255, .07),
+        0 8px 20px rgba(0, 0, 0, .28);
+    transition:
+        transform .22s ease,
+        box-shadow .22s ease,
+        border-color .22s ease,
+        background .22s ease;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    border-color: #fff;
+    background: linear-gradient(135deg, #075477, #38206f);
+    box-shadow:
+        0 0 10px var(--cyan),
+        0 0 24px rgba(0, 234, 255, .42),
+        0 0 32px rgba(168, 85, 247, .25);
+}
+
+.btn:active {
+    transform: scale(.97);
+}
+
+.btn-onln {
+    border-color: var(--green);
+    background: linear-gradient(135deg, #063c36, #075c49);
+    box-shadow:
+        0 0 8px rgba(0, 245, 160, .22),
+        inset 0 0 12px rgba(0, 245, 160, .06);
+}
+
+.btn-onln:hover {
+    background: linear-gradient(135deg, #087d64, #075c73);
+    box-shadow:
+        0 0 12px var(--green),
+        0 0 25px rgba(0, 245, 160, .4);
+}
+
+.btn-alt {
+    border-color: var(--pink);
+    background: linear-gradient(135deg, #4a123e, #701b51);
+}
+
+.btn-alt:hover {
+    background: linear-gradient(135deg, #8e1769, #55218c);
+    box-shadow:
+        0 0 12px var(--pink),
+        0 0 25px rgba(255, 56, 199, .4);
+}
+
+.btn-multi {
+    border-color: var(--gold);
+    background: linear-gradient(135deg, #4b3510, #755015);
+}
+
+.btn-multi:hover {
+    background: linear-gradient(135deg, #8c6015, #67419b);
+    box-shadow:
+        0 0 12px var(--gold),
+        0 0 25px rgba(255, 200, 87, .35);
+}
+
+/* ================================================
+   SELECT
+================================================ */
+
+select {
+    min-height: 34px;
+    border: 1px solid var(--cyan);
+    border-radius: 7px;
+    padding: 4px 8px;
+    color: white;
+    background: #101a30;
+}
+
+/* ================================================
+   ANIMATIONS
+================================================ */
+
+@keyframes neon-breathe {
+    0%, 100% {
+        box-shadow:
+            0 0 10px var(--cyan),
+            0 0 25px rgba(0, 234, 255, .55),
+            0 0 38px rgba(168, 85, 247, .3);
+    }
+
+    50% {
+        box-shadow:
+            0 0 15px var(--cyan),
+            0 0 34px rgba(0, 234, 255, .75),
+            0 0 50px rgba(168, 85, 247, .48);
+    }
+}
+
+/* ================================================
+   MOBILE RESPONSIVE
+================================================ */
+
+@media (max-width: 600px) {
+    body {
+        padding: 14px 8px 28px;
+        background-position: center center;
+        background-attachment: scroll;
+    }
+
+    .main-hero {
+        padding: 18px 10px 15px;
+        border-radius: 16px;
+    }
+
+    .profile-brand {
+        width: 132px;
+        height: 132px;
+    }
+
+    .hero-copy h1 {
+        font-size: 22px;
+    }
+
+    .btn {
+        width: min(227px, calc(100vw - 34px));
+        margin: 7px 3px;
+        font-size: 17px;
+    }
+
+    #msgs,
+    #msgs.page-title {
+        font-size: 22px;
+    }
+}
+
+/* ================================================
+   REDUCED MOTION
+================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+    .btn,
+    .profile-brand {
+        transition: none;
+        animation: none;
+    }
+}
+
+/* ==========================================
+   SHARED PROFILE / NEON BRAND HEADER
+   Loaded on all firmware and restore pages
+========================================== */
+
+.ehab-global-header {
+    position: relative;
+    z-index: 5;
+    width: min(100%, 1050px);
+    margin: 0 auto 20px;
+    padding: 18px 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    border: 1px solid rgba(0, 234, 255, .28);
+    border-top: 0;
+    border-radius: 0 0 22px 22px;
+    background: linear-gradient(
+        135deg,
+        rgba(9, 15, 34, .92),
+        rgba(26, 8, 47, .82)
+    );
+    box-shadow:
+        0 10px 35px rgba(0, 0, 0, .32),
+        0 0 24px rgba(0, 234, 255, .10),
+        inset 0 -1px 0 rgba(168, 85, 247, .28);
+    backdrop-filter: blur(12px);
+}
+
+.ehab-global-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+}
+
+.ehab-avatar-frame {
+    width: 154px;
+    height: 154px;
+    flex: 0 0 154px;
+    padding: 4px;
+    border-radius: 50%;
+    background: conic-gradient(
+        from 25deg,
+        #00eaff,
+        #a855f7,
+        #ff38c7,
+        #00eaff
+    );
+    box-shadow:
+        0 0 9px #00eaff,
+        0 0 22px rgba(0, 234, 255, .65),
+        0 0 38px rgba(168, 85, 247, .45);
+    animation: ehab-neon-pulse 3.5s ease-in-out infinite;
+}
+
+.ehab-avatar {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center 17%;
+    border: 3px solid #080b17;
+    background: #080b17;
+}
+
+.ehab-brand-copy {
+    text-align: left;
+}
+
+.ehab-brand-title {
+    color: #fff;
+    font-size: clamp(25px, 4vw, 39px);
+    line-height: 1.1;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-shadow:
+        0 0 8px #00eaff,
+        0 0 22px rgba(0, 234, 255, .65),
+        0 0 30px rgba(168, 85, 247, .55);
+}
+
+.ehab-brand-subtitle {
+    margin-top: 8px;
+    color: #bcefff;
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: 700;
+}
+
+.ehab-brand-symbols {
+    margin-top: 8px;
+    color: #c9a0ff;
+    font-size: 19px;
+    letter-spacing: 8px;
+    text-shadow: 0 0 12px #a855f7;
+}
+
+.ehab-home-link {
+    color: #dffcff;
+    border: 1px solid rgba(0, 234, 255, .65);
+    border-radius: 999px;
+    padding: 9px 16px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    background: rgba(0, 234, 255, .08);
+    box-shadow: 0 0 12px rgba(0, 234, 255, .16);
+}
+
+.ehab-home-link:hover {
+    color: #fff;
+    background: rgba(0, 234, 255, .2);
+    box-shadow: 0 0 18px rgba(0, 234, 255, .45);
+}
+
+@keyframes ehab-neon-pulse {
+    0%, 100% {
+        box-shadow:
+            0 0 8px #00eaff,
+            0 0 20px rgba(0, 234, 255, .5),
+            0 0 34px rgba(168, 85, 247, .35);
+    }
+
+    50% {
+        box-shadow:
+            0 0 13px #a855f7,
+            0 0 28px rgba(168, 85, 247, .65),
+            0 0 42px rgba(0, 234, 255, .42);
+    }
+}
+
+/* ================================================
+   MOBILE HEADER
+================================================ */
+
+@media (max-width: 600px) {
+    .ehab-global-header {
+        padding: 15px 10px 17px;
+        margin-bottom: 14px;
+        gap: 12px;
+    }
+
+    .ehab-global-brand {
+        gap: 12px;
+    }
+
+    .ehab-avatar-frame {
+        width: 122px;
+        height: 122px;
+        flex-basis: 122px;
+    }
+
+    .ehab-brand-title {
+        font-size: 25px;
+        letter-spacing: 1px;
+    }
+
+    .ehab-brand-subtitle {
+        font-size: 9px;
+        letter-spacing: 1.5px;
+    }
+
+    .ehab-brand-symbols {
+        font-size: 16px;
+        letter-spacing: 5px;
+    }
+}
+
+/* ================================================
+   FINAL POLISH
+================================================ */
+
+button,
+input,
+select {
+    font-family: inherit;
+}
+
+button:focus-visible,
+a:focus-visible,
+select:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+    box-shadow:
+        0 0 0 5px rgba(0, 234, 255, .28),
+        0 0 18px rgba(0, 234, 255, .45);
+}
+
+@media (max-width: 420px) {
+    .ehab-global-brand {
+        flex-direction: column;
+    }
+
+    .ehab-brand-copy {
+        text-align: center;
+    }
+
+    .ehab-avatar-frame {
+        width: 132px;
+        height: 132px;
+        flex-basis: 132px;
+    }
+}
